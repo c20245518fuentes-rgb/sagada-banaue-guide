@@ -1,13 +1,6 @@
 import { Resend } from 'resend';
-import {
-  RESEND_API_KEY,
-  CONTACT_TO_EMAIL,
-  RESEND_FROM_EMAIL,
-} from 'astro:env/server';
 
 export const prerender = false;
-
-const resend = new Resend(RESEND_API_KEY);
 
 const redirectTo = (path) =>
   new Response(null, {
@@ -17,6 +10,16 @@ const redirectTo = (path) =>
 
 export async function POST({ request }) {
   try {
+    const resendApiKey = import.meta.env.RESEND_API_KEY;
+    const contactToEmail = import.meta.env.CONTACT_TO_EMAIL;
+    const resendFromEmail = import.meta.env.RESEND_FROM_EMAIL;
+
+    if (!resendApiKey || !contactToEmail || !resendFromEmail) {
+      console.error('Missing Resend environment variables');
+      return redirectTo('/error');
+    }
+
+    const resend = new Resend(resendApiKey);
     const formData = await request.formData();
 
     const name = String(formData.get('name') || '').trim();
@@ -47,8 +50,8 @@ export async function POST({ request }) {
     }
 
     const { error } = await resend.emails.send({
-      from: RESEND_FROM_EMAIL,
-      to: [CONTACT_TO_EMAIL],
+      from: resendFromEmail,
+      to: [contactToEmail],
       replyTo: email,
       subject: `New website message from ${name}`,
       text: `
