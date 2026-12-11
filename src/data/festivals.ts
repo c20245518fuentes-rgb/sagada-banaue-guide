@@ -1,11 +1,5 @@
 export const festivals = [
   {
-    name: 'Begnas Festival',
-    location: 'Banaue, Ifugao',
-    date: 'TBD',
-    description: 'A traditional Ifugao celebration marking community thanksgiving, rice rituals, and continued cultural heritage.',
-  },
-  {
     name: 'Imbayah Festival',
     location: 'Banaue, Ifugao',
     date: 'April',

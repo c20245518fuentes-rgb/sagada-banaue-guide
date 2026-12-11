@@ -11,6 +11,11 @@
   --color-emerald: #2F6B4F;
   --color-rust: #C45C26;
 
+  /* 60/30/10 color distribution:
+     60% fog/surface backgrounds
+     30% basalt/ink text and dark surfaces
+     10% emerald/rust accents */
+
   /* Semantic tokens */
   --color-surface: #F5F7F9;
   --color-surface-dark: #12161A;
@@ -24,6 +29,13 @@
   --font-display: "Playfair Display", Georgia, serif;
 }
 
+:root {
+  --palette-60: var(--color-fog);
+  --palette-30: var(--color-basalt);
+  --palette-10-primary: var(--color-emerald);
+  --palette-10-secondary: var(--color-rust);
+}
+
 /* Base styles */
 html {
   scroll-behavior: smooth;
@@ -31,12 +43,12 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-fog);
-  color: var(--color-ink);
+  background-color: var(--palette-60);
+  color: var(--palette-30);
   min-height: 100vh;
 }
 
 .dark body {
   background-color: var(--color-surface-dark);
-  color: var(--color-ink-dark);
+  color: var(--palette-60);
 }
