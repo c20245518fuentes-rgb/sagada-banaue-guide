@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode (required for toggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ===== Design Tokens ===== */
+@theme {
+  /* Brand Colors - Cordillera Theme */
+  --color-fog: #E8EEF2;
+  --color-basalt: #1A1F24;
+  --color-emerald: #2F6B4F;
+  --color-rust: #C45C26;
+
+  /* Semantic tokens */
+  --color-surface: #F5F7F9;
+  --color-surface-dark: #12161A;
+  --color-ink: #1A1F24;
+  --color-ink-dark: #E8EEF2;
+  --color-muted: #5A6570;
+  --color-muted-dark: #9BA3AB;
+
+  /* Fonts */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-fog);
+  color: var(--color-ink);
+  min-height: 100vh;
+}
+
+.dark body {
+  background-color: var(--color-surface-dark);
+  color: var(--color-ink-dark);
+}

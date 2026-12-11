@@ -1,0 +1,21 @@
+---
+interface Props {
+	name: string;
+	location: string;
+	date: string;
+	description: string;
+	image?: string;
+}
+
+const { name, location, date, description, image } = Astro.props;
+---
+
+<article class="festival-card">
+	<div class="festival-date"><span>{date}</span></div>
+	<div>
+		<p class="card-location">{location}</p>
+		<h3>{name}</h3>
+		<p>{description}</p>
+	</div>
+	{image && <img src={image} alt={name} />}
+</article>
