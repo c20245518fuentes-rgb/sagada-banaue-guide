@@ -2,13 +2,38 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
 ---
 
 <BaseLayout title="Visit | Sagada & Banaue Guide">
   <Header />
   <main class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-    <h1 class="font-display text-3xl font-bold text-ink dark:text-ink-dark">Visitor Guide &amp; Tourism Desk</h1>
-    <p class="mt-3 text-muted dark:text-muted-dark">Practical information and contact form coming in Phase 2...</p>
+    <PageHeader
+      eyebrow="Plan responsibly"
+      title="Visitor Guide &amp; Tourism Desk"
+      description="Prepare for mountain travel and support communities through respectful, informed tourism."
+    />
+    <Section title="Before you travel" description="Mountain conditions can change quickly. Check transport, weather, and local visitor requirements before departure.">
+      <div class="grid gap-5 md:grid-cols-3">
+        <article class="rounded-xl border border-basalt/10 p-5 dark:border-white/10">
+          <h3 class="font-display text-xl font-bold text-ink dark:text-ink-dark">Best preparation</h3>
+          <p class="mt-2 text-sm text-muted dark:text-muted-dark">Pack layers, rain protection, sturdy shoes, and a reusable water bottle.</p>
+        </article>
+        <article class="rounded-xl border border-basalt/10 p-5 dark:border-white/10">
+          <h3 class="font-display text-xl font-bold text-ink dark:text-ink-dark">Respect local culture</h3>
+          <p class="mt-2 text-sm text-muted dark:text-muted-dark">Ask before photographing people or sacred sites and follow community guidelines.</p>
+        </article>
+        <article class="rounded-xl border border-basalt/10 p-5 dark:border-white/10">
+          <h3 class="font-display text-xl font-bold text-ink dark:text-ink-dark">Travel safely</h3>
+          <p class="mt-2 text-sm text-muted dark:text-muted-dark">Use accredited guides and allow extra time for mountain roads and trails.</p>
+        </article>
+      </div>
+    </Section>
+    <Section title="Ask a travel question" description="Send a visitor inquiry for itinerary, transport, or cultural-travel guidance." id="contact">
+      <ContactForm />
+    </Section>
   </main>
   <Footer />
 </BaseLayout>
