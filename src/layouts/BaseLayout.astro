@@ -36,6 +36,14 @@ const {
 
   </head>
   <body class="antialiased">
+    <div class="scrub-progress fixed left-0 top-0 z-[60] h-1 w-full origin-left scale-x-0 bg-rust"></div>
     <slot />
+    <script>
+      import { cleanupAnimations, initAnimations } from "../scripts/animations.js";
+
+      initAnimations();
+      document.addEventListener("astro:before-swap", cleanupAnimations);
+      document.addEventListener("astro:page-load", initAnimations);
+    </script>
   </body>
 </html>

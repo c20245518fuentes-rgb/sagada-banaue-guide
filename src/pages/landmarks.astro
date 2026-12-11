@@ -19,7 +19,7 @@ import { landmarks } from '../data/landmarks';
     <Section title="Destinations" description="From rice terraces to mountain trails and sacred sites, discover the Cordillera region responsibly.">
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {landmarks.map((landmark) => (
-          <div class="overflow-hidden rounded-2xl border border-basalt/10 bg-white dark:border-white/10 dark:bg-surface-dark">
+          <div class="reveal overflow-hidden rounded-2xl border border-basalt/10 bg-white dark:border-white/10 dark:bg-surface-dark">
             <LandmarkCard {...landmark} />
           </div>
         ))}
