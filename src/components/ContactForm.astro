@@ -1,16 +1,18 @@
 <form
   class="grid gap-5 rounded-2xl border border-basalt/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-surface-dark sm:p-8"
-  action="mailto:"
-  method="post"
-  enctype="text/plain"
+  action="/api/contact"
+  method="POST"
 >
   <div class="grid gap-5 sm:grid-cols-2">
     <label class="grid gap-2 text-sm font-semibold text-ink dark:text-ink-dark">
       Name
       <input
         type="text"
+        id="name"
         name="name"
+        maxlength="100"
         required
+        placeholder="Enter your name"
         class="rounded-lg border border-basalt/15 bg-fog px-4 py-3 font-normal text-ink outline-none focus:border-emerald dark:border-white/15 dark:bg-basalt dark:text-ink-dark"
       />
     </label>
@@ -18,8 +20,11 @@
       Email
       <input
         type="email"
+        id="email"
         name="email"
+        maxlength="254"
         required
+        placeholder="Enter your email"
         class="rounded-lg border border-basalt/15 bg-fog px-4 py-3 font-normal text-ink outline-none focus:border-emerald dark:border-white/15 dark:bg-basalt dark:text-ink-dark"
       />
     </label>
@@ -27,13 +32,31 @@
   <label class="grid gap-2 text-sm font-semibold text-ink dark:text-ink-dark">
     Travel questions
     <textarea
+      id="message"
       name="message"
       rows="5"
+      minlength="10"
+      maxlength="5000"
       required
+      placeholder="Write your message..."
       class="resize-y rounded-lg border border-basalt/15 bg-fog px-4 py-3 font-normal text-ink outline-none focus:border-emerald dark:border-white/15 dark:bg-basalt dark:text-ink-dark"
     ></textarea>
   </label>
+  <div class="honeypot" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+  </div>
   <button type="submit" class="justify-self-start rounded-full bg-emerald px-6 py-3 text-sm font-semibold text-white hover:bg-emerald/90">
     Send inquiry
   </button>
 </form>
+
+<style>
+  .honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>
