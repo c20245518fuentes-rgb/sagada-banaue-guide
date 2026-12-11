@@ -2,6 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { landmarks } from '../data/landmarks';
+import { festivals } from '../data/festivals';
+
+const featuredLandmarks = landmarks.slice(0, 3);
+const featuredFestival = festivals[0];
 ---
 
 <BaseLayout title="Sagada & Banaue | Cultural Heritage Guide">
@@ -22,6 +29,43 @@ import Footer from '../components/Footer.astro';
         <a href="/festivals" class="rounded-full border-2 border-basalt px-6 py-3 text-sm font-semibold text-ink hover:bg-basalt hover:text-white dark:border-ink-dark dark:text-ink-dark dark:hover:bg-ink-dark dark:hover:text-basalt">
           View Festivals
         </a>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <p class="text-sm font-semibold uppercase tracking-widest text-emerald">Destination Overview</p>
+      <div class="mt-4 grid gap-8 md:grid-cols-2 md:items-start">
+        <h2 class="font-display text-3xl font-bold text-ink dark:text-ink-dark sm:text-4xl">
+          Living heritage across the Cordilleras
+        </h2>
+        <p class="text-lg leading-8 text-muted dark:text-muted-dark">
+          Banaue reveals generations of Ifugao land stewardship through its rice terraces, while Sagada
+          offers limestone caves, mountain trails, and enduring community traditions. Explore these
+          landscapes thoughtfully and with respect for local culture.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-widest text-emerald">Featured Highlights</p>
+          <h2 class="mt-3 font-display text-3xl font-bold text-ink dark:text-ink-dark">Places and traditions to discover</h2>
+        </div>
+        <a href="/landmarks" class="font-semibold text-emerald hover:underline">Explore all landmarks →</a>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {featuredLandmarks.map((landmark) => (
+          <div class="overflow-hidden rounded-2xl border border-basalt/10 bg-white dark:border-white/10 dark:bg-surface-dark">
+            <LandmarkCard {...landmark} />
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-col gap-6 rounded-2xl border border-basalt/10 bg-fog p-6 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:bg-basalt">
+        <FestivalCard {...featuredFestival} />
+        <a href="/festivals" class="shrink-0 font-semibold text-emerald hover:underline">View festival calendar →</a>
       </div>
     </section>
   </main>

@@ -1,0 +1,26 @@
+export const festivals = [
+  {
+    name: 'Imbayah Festival',
+    location: 'Banaue, Ifugao',
+    date: 'April',
+    description: 'A celebration of Ifugao heritage through traditional games, dances, and rituals.',
+  },
+  {
+    name: 'Gotad Ad Ifugao',
+    location: 'Lagawe, Ifugao',
+    date: 'June',
+    description: 'The provincial founding celebration featuring cultural showcases and traditional food.',
+  },
+  {
+    name: 'Etag Festival',
+    location: 'Sagada, Mountain Province',
+    date: 'February',
+    description: 'A feast celebrating Sagada’s smoked pork, local produce, and mountain heritage.',
+  },
+  {
+    name: 'Panagbenga Festival',
+    location: 'Baguio City',
+    date: 'February',
+    description: 'A colorful flower festival that offers a vibrant gateway to the wider Cordillera region.',
+  },
+];

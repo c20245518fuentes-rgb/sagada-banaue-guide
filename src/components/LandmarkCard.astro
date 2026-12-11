@@ -9,13 +9,19 @@ interface Props {
 const { name, location, description, image } = Astro.props;
 ---
 
-<article class="landmark-card">
-	<div class="card-image">
-		{image ? <img src={image} alt={name} /> : <div class="image-placeholder" aria-hidden="true"><span>Photo coming soon</span></div>}
-	</div>
-	<div class="card-content">
-		<p class="card-location">{location}</p>
-		<h3>{name}</h3>
-		<p>{description}</p>
-	</div>
+<article class="overflow-hidden">
+  <div class="aspect-[4/3] bg-gradient-to-br from-emerald/30 via-fog to-rust/20">
+    {image ? (
+      <img src={image} alt={name} class="h-full w-full object-cover" />
+    ) : (
+      <div class="flex h-full items-center justify-center text-sm text-muted dark:text-muted-dark">
+        Photo coming soon
+      </div>
+    )}
+  </div>
+  <div class="p-5">
+    <p class="text-xs font-semibold uppercase tracking-wider text-rust">{location}</p>
+    <h3 class="mt-2 font-display text-xl font-bold text-ink dark:text-ink-dark">{name}</h3>
+    <p class="mt-2 text-sm leading-6 text-muted dark:text-muted-dark">{description}</p>
+  </div>
 </article>
