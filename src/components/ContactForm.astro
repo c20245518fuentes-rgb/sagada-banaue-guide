@@ -1,0 +1,39 @@
+<form
+  class="grid gap-5 rounded-2xl border border-basalt/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-surface-dark sm:p-8"
+  action="mailto:"
+  method="post"
+  enctype="text/plain"
+>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="grid gap-2 text-sm font-semibold text-ink dark:text-ink-dark">
+      Name
+      <input
+        type="text"
+        name="name"
+        required
+        class="rounded-lg border border-basalt/15 bg-fog px-4 py-3 font-normal text-ink outline-none focus:border-emerald dark:border-white/15 dark:bg-basalt dark:text-ink-dark"
+      />
+    </label>
+    <label class="grid gap-2 text-sm font-semibold text-ink dark:text-ink-dark">
+      Email
+      <input
+        type="email"
+        name="email"
+        required
+        class="rounded-lg border border-basalt/15 bg-fog px-4 py-3 font-normal text-ink outline-none focus:border-emerald dark:border-white/15 dark:bg-basalt dark:text-ink-dark"
+      />
+    </label>
+  </div>
+  <label class="grid gap-2 text-sm font-semibold text-ink dark:text-ink-dark">
+    Travel questions
+    <textarea
+      name="message"
+      rows="5"
+      required
+      class="resize-y rounded-lg border border-basalt/15 bg-fog px-4 py-3 font-normal text-ink outline-none focus:border-emerald dark:border-white/15 dark:bg-basalt dark:text-ink-dark"
+    ></textarea>
+  </label>
+  <button type="submit" class="justify-self-start rounded-full bg-emerald px-6 py-3 text-sm font-semibold text-white hover:bg-emerald/90">
+    Send inquiry
+  </button>
+</form>
