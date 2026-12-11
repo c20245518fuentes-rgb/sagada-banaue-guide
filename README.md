@@ -19,6 +19,19 @@ Phase 1 Astro project scaffold for a cultural heritage and tourism guide.
   - `/festivals`
   - `/visit`
 
+## Phase 2
+
+- Centralized landmark and festival data
+- Reusable card, section, page-header, and contact-form components
+- Responsive content layouts
+- Persistent dark mode
+
+## Phase 3
+
+- GSAP page intro and reveal animations
+- ScrollTrigger reveal loop and progress scrub bar
+- Reduced-motion support and multi-page animation cleanup
+
 ## Commands
 
 ```sh
