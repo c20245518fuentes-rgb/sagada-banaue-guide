@@ -12,9 +12,10 @@ export async function POST({ request }) {
   try {
     const resendApiKey = import.meta.env.RESEND_API_KEY;
     const contactToEmail = import.meta.env.CONTACT_TO_EMAIL;
-    const resendFromEmail = import.meta.env.RESEND_FROM_EMAIL;
+    const resendFromEmail =
+      import.meta.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
 
-    if (!resendApiKey || !contactToEmail || !resendFromEmail) {
+    if (!resendApiKey || !contactToEmail) {
       console.error('Missing Resend environment variables');
       return redirectTo('/error');
     }
